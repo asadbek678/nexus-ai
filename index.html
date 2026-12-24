@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asadbek Tursunbayev | Kiberxavfsizlik</title>
+  <meta name="description" content="Asadbek Tursunbayev: kiberxavfsizlikni o'rganish yo'li.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1 aria-label="Asadbek Tursunbayev">
+        <span aria-hidden="true" data-name>Asadbek</span>
+        <span aria-hidden="true" data-name>Tursunbayev</span>
+      </h1>
+      <div class="intro">
+        <p>Kiberxavfsizlikni o'rganishni boshlayapman.</p>
+        <a class="button" href="#shifr">Shifrni sinab ko'ring</a>
+      </div>
+    </section>
+
+    <section class="cipher" id="shifr">
+      <div class="controls">
+        <h2>Xabarni shifrlang yoki oching</h2>
+        <p>Sezar shifri har bir harfni alifbo bo'yicha bir necha qadam suradi.</p>
+        <fieldset class="mode">
+          <legend>Nima qilamiz?</legend>
+          <label><input type="radio" name="rejim" value="shifrlash" checked><span>Shifrlash</span></label>
+          <label><input type="radio" name="rejim" value="ochish"><span>Ochish</span></label>
+        </fieldset>
+        <label for="matn" id="matn-nomi">Xabar</label>
+        <input id="matn" type="text" maxlength="60" value="Salom dunyo" autocomplete="off" spellcheck="false">
+        <label for="kalit">Kalit: <b id="qadam">3</b></label>
+        <input id="kalit" type="range" min="1" max="25" value="3">
+      </div>
+      <output id="natija" for="matn kalit">Vdorp gxqbr</output>
+    </section>
+
+    <section class="plan">
+      <h2>O'rganish rejam</h2>
+      <ol>
+        <li>Linux va terminal</li>
+        <li>Tarmoqlar</li>
+        <li>Python</li>
+        <li>Veb xavfsizlik</li>
+        <li>CTF musobaqalari</li>
+      </ol>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
