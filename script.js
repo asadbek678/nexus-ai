@@ -1,5 +1,7 @@
 import { sfx } from "./audio.js";
 import { initCyberVault, initThreatGlobe } from "./scene3d.js";
+import { initAesLab, initStegoLab, initSqliLab, initMatrixOverlay } from "./labs.js";
+import { initI18n } from "./i18n.js";
 
 const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
@@ -966,8 +968,8 @@ const VFS = {
 };
 const CMDS = [
   "help", "whoami", "neofetch", "ls -la", "cat about.md", "cat skills.json", "cat .secret",
-  "unlock ", "attack", "explode", "sfx on", "sfx off", "hash ", "theme acid", "theme phosphor",
-  "theme laser", "theme cobalt", "clear",
+  "unlock ", "attack", "explode", "matrix", "sfx on", "sfx off", "lang uz", "lang en", "lang ru",
+  "hash ", "theme acid", "theme phosphor", "theme laser", "theme cobalt", "clear",
 ];
 
 function pushTerm(cmd, output, isErr = false) {
@@ -998,7 +1000,7 @@ async function execCmd(raw) {
 
   if (low === "clear") { termOut.innerHTML = ""; pushTerm("clear", "[OK] Tozalandi."); return; }
   if (low === "help") {
-    pushTerm(input, "ls -la | cat <fayl> | unlock <FLAG> | attack | explode | sfx on/off | hash <matn> | theme <acid|phosphor|laser|cobalt> | neofetch | clear");
+    pushTerm(input, "ls -la | cat <fayl> | unlock <FLAG> | attack | explode | matrix | sfx on/off | lang <uz|en|ru> | hash <matn> | theme <acid|phosphor|laser|cobalt> | neofetch | clear");
     return;
   }
   if (low === "whoami") { pushTerm(input, "asadbek — CyberSec Engineer in Progress (@asadbek678)"); return; }
@@ -1032,6 +1034,19 @@ async function execCmd(raw) {
     handleToggleExplode();
     window.scrollTo({ top: 0, behavior: "smooth" });
     pushTerm(input, "[3D VAULT] Qatlam holati almashtirildi.");
+    return;
+  }
+  if (low === "matrix") {
+    matrixOverlay.open();
+    pushTerm(input, "[MATRIX] Cyber Rain ishga tushirildi (Esc = chiqish).");
+    return;
+  }
+  if (low === "lang") {
+    const l = arg.toLowerCase();
+    if (["uz", "en", "ru"].includes(l)) {
+      i18n.applyLang(l, true);
+      pushTerm(input, `[I18N] Til o'zgartirildi: ${l.toUpperCase()}`);
+    } else pushTerm(input, "Tillar: uz, en, ru", true);
     return;
   }
   if (low === "sfx") {
@@ -1113,13 +1128,23 @@ const PALETTE = [
   { title: "3D Vault: Hujum simulyatsiyasi (Simulate Attack)", group: "3D GPU", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); handleToggleAttack(true); } },
   { title: "3D Vault: Qatlamlarni ochish (Explode Core)", group: "3D GPU", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); handleToggleExplode(); } },
   { title: "3D Global Threat Globe (Lazer Xarita)", group: "3D GPU", run: () => document.getElementById("threat-globe").scrollIntoView({ behavior: "smooth" }) },
+  { title: "Matrix Rain / Cyber Scan (Full-Screen)", group: "FX", run: () => matrixOverlay.open() },
   { title: "Hack This Portfolio — 3 bosqichli Mini CTF", group: "CTF", run: () => document.getElementById("ctf-arena").scrollIntoView({ behavior: "smooth" }) },
   { title: "Kiber-tovushlarni yoqish / o'chirish (Web Audio SFX)", group: "AUDIO", run: () => syncSfxUI(sfx.toggle()) },
+  { title: "AES-256-GCM + PBKDF2 Shifrlash & Fayl Qulflash", group: "KRIPTO", run: () => activateTab("tab-aes", true) },
   { title: "SHA-256 / SHA-512 & 256-bit Avalanche", group: "KRIPTO", run: () => activateTab("tab-hash", true) },
+  { title: "LSB Steganografiya (Rasm ichiga yashirish)", group: "KRIPTO", run: () => activateTab("tab-stego", true) },
+  { title: "SQL Injection Sandbox (Attack vs Prepared)", group: "KRIPTO", run: () => activateTab("tab-sqli", true) },
   { title: "Sezar shifri & Chastota spektri", group: "KRIPTO", run: () => activateTab("tab-caesar", true) },
   { title: "JWT X-Ray Dekoderi (Stage 2 CTF)", group: "KRIPTO", run: () => activateTab("tab-jwt", true) },
   { title: "CSPRNG Parol Entropiyasi", group: "KRIPTO", run: () => activateTab("tab-password", true) },
   { title: "CTF Multi-Codec (Base64 / Hex / Morse)", group: "KRIPTO", run: () => activateTab("tab-encoder", true) },
+  { title: "Til: O'zbek (UZ) / English (EN) / Русский (RU)", group: "I18N", run: () => {
+    const order = ["uz", "en", "ru"];
+    const next = order[(order.indexOf(document.documentElement.lang) + 1) % 3];
+    i18n.applyLang(next, true);
+  } },
+  { title: "PDF CV / Resume chop etish", group: "CV", run: () => window.print() },
   { title: "Palitra: Acid Lime", group: "TEMA", run: () => applyTheme("acid", true) },
   { title: "Palitra: Phosphor", group: "TEMA", run: () => applyTheme("phosphor", true) },
   { title: "Palitra: Laser Red", group: "TEMA", run: () => applyTheme("laser", true) },
@@ -1161,3 +1186,15 @@ window.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmdkModal.hidden ? openCmdk() : closeCmdk(); }
   else if (e.key === "Escape" && !cmdkModal.hidden) closeCmdk();
 });
+
+/* =========================================================
+   16. INIT NEW LABS (AES-256, STEGO, SQLI, MATRIX, I18N, CV)
+   ========================================================= */
+initAesLab({ sfx, showToast, copyText });
+initStegoLab({ sfx, showToast });
+initSqliLab({ sfx, showToast });
+const matrixOverlay = initMatrixOverlay({ sfx });
+const i18n = initI18n({ sfx, showToast });
+
+document.getElementById("btn-matrix-launch").addEventListener("click", () => matrixOverlay.open());
+document.getElementById("btn-print-cv").addEventListener("click", () => { sfx.playTick(); window.print(); });

@@ -44,11 +44,11 @@
       </a>
 
       <nav class="topnav" id="nav-menu" aria-label="Asosiy navigatsiya">
-        <a href="#threat-globe"><span>01</span> 3D Radar</a>
-        <a href="#ctf-arena"><span>02</span> CTF</a>
-        <a href="#shifr"><span>03</span> Kripto</a>
-        <a href="#terminal-hub"><span>04</span> Shell</a>
-        <a href="#reja"><span>05</span> Reja</a>
+        <a href="#threat-globe"><span>01</span> <em data-i18n="nav_radar">3D Radar</em></a>
+        <a href="#ctf-arena"><span>02</span> <em data-i18n="nav_ctf">CTF</em></a>
+        <a href="#shifr"><span>03</span> <em data-i18n="nav_crypto">Kripto</em></a>
+        <a href="#terminal-hub"><span>04</span> <em data-i18n="nav_shell">Shell</em></a>
+        <a href="#loyihalar"><span>06</span> <em data-i18n="nav_projects">Loyihalar</em></a>
       </nav>
 
       <div class="topbar-right">
@@ -56,6 +56,12 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span id="live-clock">00:00:00</span>
           <span class="hud-fps" id="hud-fps">60 FPS</span>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="lang-btn is-active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
         </div>
 
         <button class="sfx-btn" id="sfx-toggle" type="button" aria-pressed="false" title="Web Audio kiber-tovushlarni yoqish/o'chirish">
@@ -99,7 +105,7 @@
 
         <div class="hero-center">
           <div class="hero-kicker">
-            <span>[ KIBERXAVFSIZLIK MUHANDISLIGI // INTERAKTIV 3D LABORATORIYA ]</span>
+            <span data-i18n="hero_kicker">[ KIBERXAVFSIZLIK MUHANDISLIGI // INTERAKTIV 3D LABORATORIYA ]</span>
           </div>
 
           <h1 class="monument-title" aria-label="Asadbek Tursunbayev">
@@ -108,8 +114,8 @@
           </h1>
 
           <div class="hero-bottom-grid">
-            <p class="hero-statement">
-              Sichqoncha bilan <strong>3D Kiber-Qalqonni 360° aylantiring</strong>: <strong>SIMULATE ATTACK</strong> bosib GLSL energiya to'lqinini ko'ring, <strong>EXPLODE CORE</strong> bilan qulfni qatlam-qatlam oching yoki <strong>3 bosqichli Mini CTF</strong> ni yechib <code>ROOT ACCESS</code> ni qo'lga kiriting!
+            <p class="hero-statement" data-i18n-html="hero_stmt">
+              Sichqoncha bilan <strong>3D Kiber-Qalqonni 360° aylantiring</strong>: <strong>SIMULATE ATTACK</strong> bosib GLSL energiya to'lqinini ko'ring, <strong>EXPLODE CORE</strong> bilan qulfni oching yoki <strong>3 bosqichli Mini CTF</strong> ni yechib <code>ROOT ACCESS</code> ni qo'lga kiriting!
             </p>
 
             <!-- TACTICAL 3D VAULT CONTROLS -->
@@ -190,9 +196,9 @@
           <div class="arch-index">01</div>
           <div class="arch-title-wrap">
             <span class="arch-kicker">CLOUDFLARE / KASPERSKY RADAR SIMULATION // THREE.JS</span>
-            <h2>3D GLOBAL THREAT GLOBE</h2>
+            <h2 data-i18n="s1_title">3D GLOBAL THREAT GLOBE</h2>
           </div>
-          <p class="arch-desc">
+          <p class="arch-desc" data-i18n-html="s1_desc">
             Nuqtali qit'alar matritsasi, <strong>Toshkent mayog'i</strong> va shaharlararo real vaqtda uchuvchi 3D lazer hujum traektoriyalari. Globusni sichqoncha bilan 360° aylantiring.
           </p>
         </div>
@@ -242,7 +248,7 @@
           <div class="arch-index">02</div>
           <div class="arch-title-wrap">
             <span class="arch-kicker">INTERACTIVE SECURITY CHALLENGE // 3 FLAGS TO ROOT</span>
-            <h2>HACK THIS PORTFOLIO</h2>
+            <h2 data-i18n="s2_title">HACK THIS PORTFOLIO</h2>
           </div>
           <div class="big-progress-hud">
             <div class="bph-top">
@@ -318,11 +324,11 @@
         <div class="arch-header reveal">
           <div class="arch-index">03</div>
           <div class="arch-title-wrap">
-            <span class="arch-kicker">INTERACTIVE SECURITY WORKBENCH // CLIENT-SIDE</span>
-            <h2>KRIPTO ENGINE</h2>
+            <span class="arch-kicker">INTERACTIVE SECURITY WORKBENCH // 8 CLIENT-SIDE MODULES</span>
+            <h2 data-i18n="s3_title">KRIPTO ENGINE</h2>
           </div>
-          <p class="arch-desc">
-            5 ta real kriptografiya moduli: <code>SubtleCrypto</code> SHA-256/512 + 256-bit Avalanche matritsasi, Sezar kriptoanalizi, JWT X-Ray, CSPRNG parol entropiyasi va CTF Codec.
+          <p class="arch-desc" data-i18n-html="s3_desc">
+            8 ta real kiberxavfsizlik moduli: AES-256-GCM, SHA-256 Avalanche, LSB Steganografiya, SQL Injection Sandbox, Sezar kriptoanalizi, JWT X-Ray, CSPRNG parol va CTF Codec.
           </p>
         </div>
 
@@ -330,16 +336,65 @@
           <div class="wb-tabs-wrap">
             <div class="wb-tabs" id="wb-tabs" role="tablist" aria-label="Kripto laboratoriya modullari">
               <div class="wb-tab-slider" id="wb-tab-slider" aria-hidden="true"></div>
-              <button class="wb-tab is-active" id="tab-hash" role="tab" aria-selected="true" aria-controls="panel-hash" type="button"><span>01</span> SHA-256 &amp; Avalanche</button>
-              <button class="wb-tab" id="tab-caesar" role="tab" aria-selected="false" aria-controls="panel-caesar" type="button"><span>02</span> Sezar &amp; Chastota</button>
-              <button class="wb-tab" id="tab-jwt" role="tab" aria-selected="false" aria-controls="panel-jwt" type="button"><span>03</span> JWT X-Ray</button>
-              <button class="wb-tab" id="tab-password" role="tab" aria-selected="false" aria-controls="panel-password" type="button"><span>04</span> Parol Entropiya</button>
-              <button class="wb-tab" id="tab-encoder" role="tab" aria-selected="false" aria-controls="panel-encoder" type="button"><span>05</span> CTF Codec</button>
+              <button class="wb-tab is-active" id="tab-aes" role="tab" aria-selected="true" aria-controls="panel-aes" type="button"><span>01</span> AES-256-GCM</button>
+              <button class="wb-tab" id="tab-hash" role="tab" aria-selected="false" aria-controls="panel-hash" type="button"><span>02</span> SHA-256 Avalanche</button>
+              <button class="wb-tab" id="tab-stego" role="tab" aria-selected="false" aria-controls="panel-stego" type="button"><span>03</span> LSB Stego</button>
+              <button class="wb-tab" id="tab-sqli" role="tab" aria-selected="false" aria-controls="panel-sqli" type="button"><span>04</span> SQLi Sandbox</button>
+              <button class="wb-tab" id="tab-caesar" role="tab" aria-selected="false" aria-controls="panel-caesar" type="button"><span>05</span> Sezar</button>
+              <button class="wb-tab" id="tab-jwt" role="tab" aria-selected="false" aria-controls="panel-jwt" type="button"><span>06</span> JWT X-Ray</button>
+              <button class="wb-tab" id="tab-password" role="tab" aria-selected="false" aria-controls="panel-password" type="button"><span>07</span> Parol</button>
+              <button class="wb-tab" id="tab-encoder" role="tab" aria-selected="false" aria-controls="panel-encoder" type="button"><span>08</span> CTF Codec</button>
             </div>
           </div>
 
-          <!-- PANEL 1: SHA-256 + AVALANCHE -->
-          <div class="wb-panel is-active" id="panel-hash" role="tabpanel" aria-labelledby="tab-hash">
+          <!-- PANEL 01: REAL AES-256-GCM + PBKDF2 -->
+          <div class="wb-panel is-active" id="panel-aes" role="tabpanel" aria-labelledby="tab-aes">
+            <div class="wb-split">
+              <div class="wb-pane">
+                <div class="pane-label-row">
+                  <span class="pane-label">AES-256-GCM + PBKDF2 (100,000 ITER)</span>
+                  <span class="accent-tag">WEBCRYPTO HARDWARE</span>
+                </div>
+                <div class="seg-grid" role="radiogroup">
+                  <label class="seg-btn"><input type="radio" name="aes-mode" value="encrypt" checked><span>SHIFRLASH</span></label>
+                  <label class="seg-btn"><input type="radio" name="aes-mode" value="decrypt"><span>OCHISH</span></label>
+                </div>
+                <label class="pane-label" for="aes-pass">MAXFIY PAROL (KEY DERIVATION)</label>
+                <input id="aes-pass" class="code-field" type="text" value="Asadbek#Cyber2026!" spellcheck="false" autocomplete="off">
+                <label class="pane-label" for="aes-text">MATN YOKI NEXUS1 SHIFRI</label>
+                <textarea id="aes-text" class="code-field" rows="3" spellcheck="false">Maxfiy xabar: AES-256-GCM authenticated encryption!</textarea>
+                <div class="btn-row">
+                  <button type="button" class="btn-brutal btn-acid" id="aes-run">AES-256 SHIFRLASH</button>
+                  <label class="btn-brutal btn-wire file-btn">
+                    <span>FAYLNI SHIFRLASH / OCHISH (.enc)</span>
+                    <input type="file" id="aes-file-input" hidden>
+                  </label>
+                </div>
+                <div class="mono-dim" id="aes-file-status">Istalgan faylni (&lt;5MB) tanlang -> .nexus.enc qilib shifrlaydi yoki qayta ochadi.</div>
+              </div>
+
+              <div class="wb-pane wb-pane-border">
+                <div class="out-stage">
+                  <div class="pane-label-row">
+                    <span class="accent-tag">AUTHENTICATED CIPHERTEXT</span>
+                    <div class="btn-row">
+                      <button type="button" class="mini-btn" id="aes-swap">SWAP</button>
+                      <button type="button" class="mini-btn" id="aes-copy">COPY</button>
+                    </div>
+                  </div>
+                  <output id="aes-output" class="big-output big-output-sm"></output>
+                </div>
+                <div class="hash-stack">
+                  <div class="hash-cell"><span class="hash-tag">PBKDF2 SALT <em>128-BIT RANDOM</em></span><code class="hash-code" id="aes-salt">—</code></div>
+                  <div class="hash-cell"><span class="hash-tag">GCM IV / NONCE <em>96-BIT</em></span><code class="hash-code" id="aes-iv">—</code></div>
+                  <div class="hash-cell"><span class="hash-tag">GCM AUTH TAG <em>128-BIT INTEGRITY</em></span><code class="hash-code" id="aes-tag">—</code></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 02: SHA-256 + AVALANCHE -->
+          <div class="wb-panel" id="panel-hash" role="tabpanel" aria-labelledby="tab-hash" hidden>
             <div class="wb-split">
               <div class="wb-pane">
                 <div class="pane-label-row">
@@ -381,6 +436,78 @@
                     <code class="hash-code" id="out-sha1">—</code>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 03: LSB IMAGE STEGANOGRAPHY -->
+          <div class="wb-panel" id="panel-stego" role="tabpanel" aria-labelledby="tab-stego" hidden>
+            <div class="wb-split">
+              <div class="wb-pane">
+                <div class="pane-label-row">
+                  <span class="pane-label">RASM KONTEYNERI (PNG / JPG)</span>
+                  <button type="button" class="action-link" id="stego-sample">[ NAMUNA RASM YARATISH ]</button>
+                </div>
+                <div class="btn-row">
+                  <label class="btn-brutal btn-wire file-btn">
+                    <span>RASM YUKLASH (PNG/JPG)</span>
+                    <input type="file" id="stego-file" accept="image/png,image/jpeg,image/webp" hidden>
+                  </label>
+                  <button type="button" class="btn-brutal btn-acid" id="stego-encode">RASMGA YASHIRISH</button>
+                  <button type="button" class="btn-brutal btn-wire" id="stego-decode">RASMDAN O'QISH</button>
+                </div>
+                <div class="pane-label-row">
+                  <label class="pane-label" for="stego-msg">YASHIRIN XABAR (RGB LSB BITLARI)</label>
+                  <span class="mono-dim" id="stego-cap">SIG'IM: —</span>
+                </div>
+                <textarea id="stego-msg" class="code-field" rows="3" maxlength="2000" spellcheck="false">Maxfiy agent xabari: Piksel bitlari ichida ko'rinmas saqlangan!</textarea>
+                <div class="jwt-status" id="stego-status">Tayyor.</div>
+              </div>
+
+              <div class="wb-pane wb-pane-border">
+                <div class="pane-label-row">
+                  <span class="pane-label">CANVAS PIXEL PREVIEW</span>
+                  <button type="button" class="mini-btn" id="stego-download" disabled>STEGO PNG YUKLAB OLISH</button>
+                </div>
+                <div class="stego-frame">
+                  <canvas id="stego-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 04: INTERACTIVE SQL INJECTION SANDBOX -->
+          <div class="wb-panel" id="panel-sqli" role="tabpanel" aria-labelledby="tab-sqli" hidden>
+            <div class="wb-split">
+              <div class="wb-pane">
+                <div class="pane-label-row">
+                  <span class="pane-label">SIMULYATSIYA LOGIN OYNASI</span>
+                  <span class="accent-tag" id="sqli-mode-badge">STRING CONCAT (ZAIF!)</span>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="mini-btn" data-sqli-preset="or">' OR '1'='1' --</button>
+                  <button type="button" class="mini-btn" data-sqli-preset="admin">admin' --</button>
+                  <button type="button" class="mini-btn" data-sqli-preset="normal">Oddiy login</button>
+                </div>
+                <form id="sqli-form" class="sqli-form" autocomplete="off">
+                  <label class="pane-label" for="sqli-user">USERNAME</label>
+                  <input id="sqli-user" class="code-field" type="text" value="' OR '1'='1' --" spellcheck="false">
+                  <label class="pane-label" for="sqli-pass">PASSWORD</label>
+                  <input id="sqli-pass" class="code-field" type="text" value="12345" spellcheck="false">
+                  <div class="sqli-actions">
+                    <button type="submit" class="btn-brutal btn-acid">SO'ROVNI YUBORISH</button>
+                    <label class="sqli-toggle">
+                      <input type="checkbox" id="sqli-defense">
+                      <span>PREPARED STATEMENT ($1, $2) HIMOYASI</span>
+                    </label>
+                  </div>
+                </form>
+              </div>
+
+              <div class="wb-pane wb-pane-border">
+                <span class="pane-label">JONLI SQL SO'ROVI (BACKEND SIMULATION)</span>
+                <pre class="sql-preview" id="sqli-query"></pre>
+                <div class="sqli-result" id="sqli-result">Yuqoridagi "SO'ROVNI YUBORISH" tugmasini bosib zaif va himoyalangan rejim farqini ko'ring.</div>
               </div>
             </div>
           </div>
@@ -559,10 +686,10 @@
           <div class="arch-index">04</div>
           <div class="arch-title-wrap">
             <span class="arch-kicker">VIRTUAL FILESYSTEM, CTF UNLOCK &amp; FPS OSCILLOSCOPE</span>
-            <h2>SHELL &amp; TELEMETRIYA</h2>
+            <h2 data-i18n="s4_title">SHELL &amp; TELEMETRIYA</h2>
           </div>
-          <p class="arch-desc">
-            Terminaldan to'g'ridan-to'g'ri 3D Vaultni boshqaring (<code>attack</code>, <code>explode</code>), CTF flaglarni topshiring (<code>unlock FLAG{...}</code>) yoki <code>cat .secret</code> orqali 1-flagni toping.
+          <p class="arch-desc" data-i18n-html="s4_desc">
+            Terminaldan 3D Vaultni boshqaring (<code>attack</code>, <code>explode</code>), <code>matrix</code> rejimini yoqing yoki <code>unlock FLAG{...}</code> bilan CTF flaglarni topshiring.
           </p>
         </div>
 
@@ -589,6 +716,7 @@
               <button type="button" class="chip-btn" data-cmd="cat .secret">cat .secret</button>
               <button type="button" class="chip-btn" data-cmd="attack">attack</button>
               <button type="button" class="chip-btn" data-cmd="explode">explode</button>
+              <button type="button" class="chip-btn" data-cmd="matrix">matrix</button>
               <button type="button" class="chip-btn" data-cmd="sfx on">sfx on</button>
               <button type="button" class="chip-btn" data-cmd="neofetch">neofetch</button>
               <button type="button" class="chip-btn" data-cmd="help">help</button>
@@ -635,7 +763,7 @@
           <div class="arch-index">05</div>
           <div class="arch-title-wrap">
             <span class="arch-kicker">INTERACTIVE SKILL TREE // SAVED LOCALLY</span>
-            <h2>O'RGANISH REJAM</h2>
+            <h2 data-i18n="s5_title">O'RGANISH REJAM</h2>
           </div>
           <div class="big-progress-hud">
             <div class="bph-top"><span>PROGRESS</span><strong id="road-pct">20%</strong></div>
@@ -712,7 +840,72 @@
         </ol>
       </div>
     </section>
+
+    <!-- =======================================================
+         SECTION 06: PROJECTS, CONTACT & PRINT-READY PDF CV
+         ======================================================= -->
+    <section class="arch-section" id="loyihalar">
+      <div class="arch-container">
+        <div class="arch-header reveal">
+          <div class="arch-index">06</div>
+          <div class="arch-title-wrap">
+            <span class="arch-kicker">OPEN-SOURCE PORTFOLIO, CONTACT &amp; RESUME</span>
+            <h2 data-i18n="s6_title">LOYIHALAR &amp; ALOQA</h2>
+          </div>
+          <p class="arch-desc" data-i18n-html="s6_desc">
+            Ochiq manbali xavfsizlik vositalari, stajirovka/hamkorlik uchun aloqa va 1 bosishda chop etishga tayyor PDF CV.
+          </p>
+        </div>
+
+        <div class="projects-grid reveal">
+          <article class="proj-card">
+            <div class="proj-top"><span class="proj-num">PRJ-01</span><span class="rm-pill rm-pill-live">LIVE</span></div>
+            <h3>Nexus-AI 3D CyberSec Lab</h3>
+            <p>Three.js + GLSL Fresnel/Ripple 3D Vault, 3D Global Threat Globe, real AES-256-GCM, LSB Steganografiya, SQLi Sandbox va 3 bosqichli Mini CTF.</p>
+            <div class="proj-tags"><span>Three.js</span><span>GLSL</span><span>WebCrypto</span><span>WebAudio</span></div>
+            <a class="action-link" href="https://github.com/asadbek678/nexus-ai" target="_blank" rel="noopener noreferrer">[ GITHUB REPO ↗ ]</a>
+          </article>
+
+          <article class="proj-card">
+            <div class="proj-top"><span class="proj-num">PRJ-02</span><span class="rm-pill rm-pill-live">LIVE</span></div>
+            <h3>Browser Cryptanalysis Suite</h3>
+            <p>Harf chastotasi spektri, 256-bit SHA Avalanche matritsasi, JWT X-Ray, CSPRNG entropiya va CTF Multi-Codec (Base64, Hex, Binary, Morse).</p>
+            <div class="proj-tags"><span>SHA-256</span><span>AES-GCM</span><span>Stego LSB</span><span>JWT</span></div>
+            <a class="action-link" href="#shifr">[ HOZIROQ SINASH → ]</a>
+          </article>
+
+          <article class="proj-card">
+            <div class="proj-top"><span class="proj-num">PRJ-03</span><span class="rm-pill">IN PROGRESS</span></div>
+            <h3>Python NetScanner &amp; CTF Writeups</h3>
+            <p>Linux va Python asosida port skanerlari, paket tahlil skriptlari hamda PicoCTF / TryHackMe masalalari yechimlari to'plami.</p>
+            <div class="proj-tags"><span>Linux</span><span>Python 3</span><span>Sockets</span><span>CTF</span></div>
+            <a class="action-link" href="https://github.com/asadbek678" target="_blank" rel="noopener noreferrer">[ GITHUB PROFIL ↗ ]</a>
+          </article>
+        </div>
+
+        <div class="contact-strip reveal">
+          <div class="cs-info">
+            <span class="pane-label">ALOQA &amp; REZYUME</span>
+            <h3>Hamkorlik, CTF jamoasi yoki stajirovka uchun ochiqman.</h3>
+          </div>
+          <div class="cs-actions">
+            <a class="btn-brutal btn-acid" href="https://github.com/asadbek678" target="_blank" rel="noopener noreferrer">GITHUB (@ASADBEK678) ↗</a>
+            <button type="button" class="btn-brutal btn-wire" id="btn-print-cv" data-i18n="cv_btn">PDF CV CHOP ETISH</button>
+            <button type="button" class="btn-brutal btn-mini" id="btn-matrix-launch">MATRIX MODE</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- FULL-SCREEN MATRIX RAIN OVERLAY -->
+  <div class="matrix-overlay" id="matrix-overlay" hidden>
+    <canvas id="matrix-canvas"></canvas>
+    <div class="matrix-hud">
+      <span>CYBER SCAN // MATRIX RAIN ACTIVE</span>
+      <button type="button" class="btn-brutal btn-acid" id="matrix-close">EXIT [ESC]</button>
+    </div>
+  </div>
 
   <footer class="mega-footer" id="aloqa">
     <div class="arch-container">
