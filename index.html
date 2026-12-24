@@ -3,27 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ASADBEK TURSUNBAYEV — CyberSec Architecture &amp; Crypto Lab</title>
-  <meta name="description" content="Asadbek Tursunbayev: kiberxavfsizlik portfoliosi, 3D geodezik tarmoq vizualizatsiyasi, WebCrypto SHA-256/512, JWT dekoderi va interaktiv ZSH terminal.">
+  <title>ASADBEK TURSUNBAYEV — 3D CyberSec Vault, Threat Globe &amp; CTF Lab</title>
+  <meta name="description" content="Asadbek Tursunbayev: WebGL 3D Holographic Cyber Vault, 3D Global Threat Globe, 3 bosqichli Mini CTF, WebCrypto SHA-256/512, JWT X-Ray, ZSH terminal va Web Audio SFX.">
   <meta name="theme-color" content="#030305">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23030305'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23c8ff00' stroke-width='3'/%3E%3Cpath d='M18 44L32 16L46 44M23 35H41' fill='none' stroke='%23c8ff00' stroke-width='3.5' stroke-linecap='square'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <!-- Custom precision crosshair cursor (desktop pointer only) -->
+  <!--
+    ================================================================
+    [CTF STAGE 03 // DEVTOOLS RECON]
+    Yaxshi ish, xaker! Mana Base64 bilan kodlangan 3-flag:
+    RkxBR3tkZXZ0b29sc19yb290X21hc3Rlcl8yMDI2fQ==
+    Uni saytdagi CTF Codec (Base64 -> Dekodlash) orqali oching!
+    ================================================================
+  -->
+
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-
-  <!-- Top scroll gauge -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Subtle film grain overlay -->
   <div class="bg-grain" aria-hidden="true"></div>
 
-  <!-- ARCHITECTURAL TOP HUD BAR -->
+  <!-- TOP ARCHITECTURAL HUD BAR -->
   <header class="topbar" id="top">
     <div class="topbar-inner">
       <a class="brand" href="#bosh" aria-label="Bosh sahifa">
@@ -32,24 +44,30 @@
       </a>
 
       <nav class="topnav" id="nav-menu" aria-label="Asosiy navigatsiya">
-        <a href="#shifr"><span>01</span> Kripto Engine</a>
-        <a href="#terminal-hub"><span>02</span> Shell &amp; Radar</a>
-        <a href="#reja"><span>03</span> Yo'l Xaritasi</a>
-        <a href="#tamoyillar"><span>04</span> Manifest</a>
+        <a href="#threat-globe"><span>01</span> 3D Radar</a>
+        <a href="#ctf-arena"><span>02</span> CTF</a>
+        <a href="#shifr"><span>03</span> Kripto</a>
+        <a href="#terminal-hub"><span>04</span> Shell</a>
+        <a href="#reja"><span>05</span> Reja</a>
       </nav>
 
       <div class="topbar-right">
-        <div class="hud-clock" aria-label="Jonli vaqt">
+        <div class="hud-clock" aria-label="Jonli vaqt va FPS">
           <span class="live-dot" aria-hidden="true"></span>
           <span id="live-clock">00:00:00</span>
           <span class="hud-fps" id="hud-fps">60 FPS</span>
         </div>
 
+        <button class="sfx-btn" id="sfx-toggle" type="button" aria-pressed="false" title="Web Audio kiber-tovushlarni yoqish/o'chirish">
+          <span class="sfx-dot" aria-hidden="true"></span>
+          <span id="sfx-label">SFX: OFF</span>
+        </button>
+
         <div class="palette-picker" role="group" aria-label="Dizayn rang sxemasi">
-          <button type="button" class="pal-btn is-active" data-set-theme="acid" title="Acid Lime (#c8ff00)" aria-label="Acid Lime"></button>
-          <button type="button" class="pal-btn" data-set-theme="phosphor" title="Phosphor (#00f5a0)" aria-label="Phosphor"></button>
-          <button type="button" class="pal-btn" data-set-theme="laser" title="Laser Red (#ff2e4c)" aria-label="Laser Red"></button>
-          <button type="button" class="pal-btn" data-set-theme="cobalt" title="Electric Cobalt (#3b82f6)" aria-label="Electric Cobalt"></button>
+          <button type="button" class="pal-btn is-active" data-set-theme="acid" title="Acid Lime" aria-label="Acid Lime"></button>
+          <button type="button" class="pal-btn" data-set-theme="phosphor" title="Phosphor" aria-label="Phosphor"></button>
+          <button type="button" class="pal-btn" data-set-theme="laser" title="Laser Red" aria-label="Laser Red"></button>
+          <button type="button" class="pal-btn" data-set-theme="cobalt" title="Electric Cobalt" aria-label="Electric Cobalt"></button>
         </div>
 
         <button class="cmdk-btn" id="cmdk-open" type="button" title="Buyruqlar palitrasi (Ctrl+K)">
@@ -67,22 +85,21 @@
 
   <main>
     <!-- =======================================================
-         MONUMENTAL 3D HERO SECTION
+         HERO: INTERACTIVE 3D HOLOGRAPHIC CYBER VAULT (THREE.JS + GLSL)
          ======================================================= -->
     <section class="hero" id="bosh">
-      <!-- Real-time 3D Projection Geodesic Sphere Canvas (Zero Libraries) -->
-      <canvas id="globe-canvas" aria-hidden="true"></canvas>
+      <canvas id="vault-canvas" aria-label="Interaktiv 3D Kiber-Qalqon va Kriptografik Yadro"></canvas>
 
       <div class="hero-frame">
         <div class="hero-meta-bar">
-          <span class="meta-chip"><i class="live-dot"></i> TIZIM FAOL // 2026</span>
-          <span class="meta-coord">41.3111° N · 69.2797° E · UZ</span>
-          <span class="meta-spec">PURE 3D ENGINE · ZERO DEPS</span>
+          <span class="meta-chip"><i class="live-dot"></i> WEBGL 3D VAULT // GLSL SHADER</span>
+          <span class="meta-coord">41.3111° N · 69.2797° E · TASHKENT</span>
+          <span class="meta-spec">360° AYLANTIRISH · WEBCRYPTO · MINI CTF</span>
         </div>
 
         <div class="hero-center">
           <div class="hero-kicker">
-            <span>[ KIBERXAVFSIZLIK &amp; KRIPTOGRAFIYA LABORATORIYASI ]</span>
+            <span>[ KIBERXAVFSIZLIK MUHANDISLIGI // INTERAKTIV 3D LABORATORIYA ]</span>
           </div>
 
           <h1 class="monument-title" aria-label="Asadbek Tursunbayev">
@@ -92,108 +109,236 @@
 
           <div class="hero-bottom-grid">
             <p class="hero-statement">
-              Kiberxavfsizlikni poydevordan chuqur o'rganmoqdaman. Bu sahifa oddiy vizitka emas — noldan yozilgan <strong>3D proyeksiyali kiber-sfera</strong>, real <strong>Web Crypto API</strong>, <strong>JWT X-Ray</strong> va virtual <strong>ZSH</strong> muhitidan iborat jonli laboratoriya.
+              Sichqoncha bilan <strong>3D Kiber-Qalqonni 360° aylantiring</strong>: <strong>SIMULATE ATTACK</strong> bosib GLSL energiya to'lqinini ko'ring, <strong>EXPLODE CORE</strong> bilan qulfni qatlam-qatlam oching yoki <strong>3 bosqichli Mini CTF</strong> ni yechib <code>ROOT ACCESS</code> ni qo'lga kiriting!
             </p>
 
-            <div class="hero-cta-cluster">
-              <a class="btn-brutal btn-acid magnetic" href="#shifr">
-                <span>KRIPTO ENGINE</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-              <a class="btn-brutal btn-wire magnetic" href="#terminal-hub">
-                <span>ZSH TERMINAL</span>
-              </a>
-              <button class="btn-brutal btn-mini" id="replay-decode" type="button" title="Shifrni qayta ochish">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>DECODE</span>
-              </button>
+            <!-- TACTICAL 3D VAULT CONTROLS -->
+            <div class="vault-hud-controls">
+              <div class="hero-cta-cluster">
+                <button class="btn-brutal btn-danger magnetic" id="btn-attack" type="button">
+                  <span class="btn-dot"></span>
+                  <span>SIMULATE ATTACK</span>
+                </button>
+                <button class="btn-brutal btn-acid magnetic" id="btn-explode" type="button">
+                  <span>EXPLODE CORE</span>
+                </button>
+                <button class="btn-brutal btn-wire" id="btn-firewall" type="button">
+                  <span>FIREWALL: ON</span>
+                </button>
+                <button class="btn-brutal btn-mini" id="replay-decode" type="button" title="Shifrni qayta ochish">
+                  <span>DECODE</span>
+                </button>
+              </div>
+              <div class="vault-live-status">
+                <span>DRAG 360° TO ORBIT</span>
+                <span>BLOCKED: <b id="vault-blocked">0</b></span>
+                <span id="vault-root-badge">STATE: LOCKED</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="hero-telemetry-strip">
           <div class="strip-cell">
-            <span class="sc-k">01 // RENDERER</span>
-            <strong class="sc-v">CUSTOM 3D PROJECTION</strong>
+            <span class="sc-k">01 // 3D VAULT</span>
+            <strong class="sc-v">THREE.JS + GLSL RIPPLE</strong>
           </div>
           <div class="strip-cell">
-            <span class="sc-k">02 // CRYPTOGRAPHY</span>
-            <strong class="sc-v">SUBTLECRYPTO SHA-256/512</strong>
+            <span class="sc-k">02 // THREAT MAP</span>
+            <strong class="sc-v">3D GLOBAL LASER GLOBE</strong>
           </div>
           <div class="strip-cell">
-            <span class="sc-k">03 // ARCHITECTURE</span>
-            <strong class="sc-v">0 KB FRAMEWORKS</strong>
+            <span class="sc-k">03 // MINI CTF</span>
+            <strong class="sc-v sc-accent" id="hero-ctf-progress">0 / 3 FLAGS SOLVED</strong>
           </div>
           <div class="strip-cell">
-            <span class="sc-k">04 // INTERACTION</span>
-            <strong class="sc-v sc-accent">CTRL+K PALETTE</strong>
+            <span class="sc-k">04 // SYNTH AUDIO</span>
+            <strong class="sc-v">WEB AUDIO API (0 MP3)</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KINETIC MARQUEE DIVIDER -->
+    <!-- KINETIC MARQUEE -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span>CYBERSECURITY</span><i>◆</i>
-        <span>WEBCRYPTO SHA-256</span><i>◆</i>
-        <span>3D GEODESIC CANVAS</span><i>◆</i>
-        <span>ZERO DEPENDENCIES</span><i>◆</i>
+        <span>3D HOLOGRAPHIC VAULT</span><i>◆</i>
+        <span>GLSL RIPPLE SHIELD</span><i>◆</i>
+        <span>3D GLOBAL THREAT RADAR</span><i>◆</i>
+        <span>HACK THIS PORTFOLIO CTF</span><i>◆</i>
+        <span>WEBCRYPTO SHA-256/512</span><i>◆</i>
         <span>JWT X-RAY INSPECTOR</span><i>◆</i>
-        <span>LINUX &amp; ZSH</span><i>◆</i>
-        <span>CTF CRYPTOANALYSIS</span><i>◆</i>
-        <span>OWASP TOP 10</span><i>◆</i>
-        <span>CYBERSECURITY</span><i>◆</i>
-        <span>WEBCRYPTO SHA-256</span><i>◆</i>
-        <span>3D GEODESIC CANVAS</span><i>◆</i>
-        <span>ZERO DEPENDENCIES</span><i>◆</i>
+        <span>WEB AUDIO SYNTH SFX</span><i>◆</i>
+        <span>ZSH VIRTUAL SHELL</span><i>◆</i>
+        <span>3D HOLOGRAPHIC VAULT</span><i>◆</i>
+        <span>GLSL RIPPLE SHIELD</span><i>◆</i>
+        <span>3D GLOBAL THREAT RADAR</span><i>◆</i>
+        <span>HACK THIS PORTFOLIO CTF</span><i>◆</i>
+        <span>WEBCRYPTO SHA-256/512</span><i>◆</i>
         <span>JWT X-RAY INSPECTOR</span><i>◆</i>
-        <span>LINUX &amp; ZSH</span><i>◆</i>
-        <span>CTF CRYPTOANALYSIS</span><i>◆</i>
-        <span>OWASP TOP 10</span><i>◆</i>
+        <span>WEB AUDIO SYNTH SFX</span><i>◆</i>
+        <span>ZSH VIRTUAL SHELL</span><i>◆</i>
       </div>
     </div>
 
     <!-- =======================================================
-         SECTION 01: CRYPTO ENGINE WORKBENCH
+         SECTION 01: 3D GLOBAL CYBER THREAT RADAR GLOBE
+         ======================================================= -->
+    <section class="arch-section" id="threat-globe">
+      <div class="arch-container">
+        <div class="arch-header reveal">
+          <div class="arch-index">01</div>
+          <div class="arch-title-wrap">
+            <span class="arch-kicker">CLOUDFLARE / KASPERSKY RADAR SIMULATION // THREE.JS</span>
+            <h2>3D GLOBAL THREAT GLOBE</h2>
+          </div>
+          <p class="arch-desc">
+            Nuqtali qit'alar matritsasi, <strong>Toshkent mayog'i</strong> va shaharlararo real vaqtda uchuvchi 3D lazer hujum traektoriyalari. Globusni sichqoncha bilan 360° aylantiring.
+          </p>
+        </div>
+
+        <div class="globe-grid reveal">
+          <div class="globe-stage">
+            <canvas id="threat-canvas" aria-label="3D Global Kiber Hujum Xaritasi"></canvas>
+            <div class="globe-overlay-top">
+              <span class="meta-chip"><i class="live-dot"></i> LIVE THREAT SIMULATOR</span>
+              <button type="button" class="mini-btn" id="globe-pause">PAUSE</button>
+            </div>
+            <div class="globe-overlay-bottom">
+              <div class="filter-pills" role="group" aria-label="Hujum turini filtrlash">
+                <button type="button" class="fp-btn is-active" data-threat-filter="all">ALL</button>
+                <button type="button" class="fp-btn" data-threat-filter="ddos"><i style="background:#ff2e4c"></i>DDoS</button>
+                <button type="button" class="fp-btn" data-threat-filter="ssh"><i style="background:#fbbf24"></i>SSH</button>
+                <button type="button" class="fp-btn" data-threat-filter="sqli"><i style="background:#38bdf8"></i>SQLi</button>
+                <button type="button" class="fp-btn" data-threat-filter="zeroday"><i style="background:#d946ef"></i>ZERO-DAY</button>
+              </div>
+              <span class="mono-dim">BEACON: TASHKENT 41.31°N</span>
+            </div>
+          </div>
+
+          <div class="threat-feed-panel">
+            <div class="tf-head">
+              <span class="pane-label">INTERCEPTED PACKET STREAM</span>
+              <span class="accent-tag">MITIGATED: <b id="threat-total">0</b></span>
+            </div>
+            <div class="tf-log" id="threat-log" aria-live="off"></div>
+            <div class="tf-stats">
+              <div class="tfs-cell"><span>DDoS</span><strong id="cnt-ddos" style="color:#ff2e4c">0</strong></div>
+              <div class="tfs-cell"><span>SSH</span><strong id="cnt-ssh" style="color:#fbbf24">0</strong></div>
+              <div class="tfs-cell"><span>SQLi</span><strong id="cnt-sqli" style="color:#38bdf8">0</strong></div>
+              <div class="tfs-cell"><span>0-DAY</span><strong id="cnt-zeroday" style="color:#d946ef">0</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 02: "HACK THIS PORTFOLIO" — 3-STAGE MINI CTF
+         ======================================================= -->
+    <section class="arch-section" id="ctf-arena">
+      <div class="arch-container">
+        <div class="arch-header reveal">
+          <div class="arch-index">02</div>
+          <div class="arch-title-wrap">
+            <span class="arch-kicker">INTERACTIVE SECURITY CHALLENGE // 3 FLAGS TO ROOT</span>
+            <h2>HACK THIS PORTFOLIO</h2>
+          </div>
+          <div class="big-progress-hud">
+            <div class="bph-top">
+              <span>CTF STATUS</span>
+              <strong id="ctf-score">0 / 3</strong>
+            </div>
+            <div class="bph-track"><div class="bph-fill" id="ctf-fill" style="width: 0%"></div></div>
+            <small id="ctf-status-text">3 TA FLAG TOPING -> 3D VAULT ROOT OCHILADI</small>
+          </div>
+        </div>
+
+        <div class="ctf-shell reveal">
+          <div class="ctf-missions">
+            <article class="ctf-card" id="ctf-stage-1">
+              <div class="ctf-card-top">
+                <span class="ctf-num">STAGE 01 // RECON</span>
+                <span class="ctf-badge" data-badge="1">LOCKED</span>
+              </div>
+              <h3>Yashirin fayl (Terminal VFS)</h3>
+              <p>Pastdagi ZSH terminalda yashirin fayllarni ro'yxatga oling (<code>ls -la</code>) va <code>.secret</code> faylini o'qing.</p>
+              <a class="action-link" href="#terminal-hub">[ TERMINALGA O'TISH → ]</a>
+            </article>
+
+            <article class="ctf-card" id="ctf-stage-2">
+              <div class="ctf-card-top">
+                <span class="ctf-num">STAGE 02 // CRYPTO</span>
+                <span class="ctf-badge" data-badge="2">LOCKED</span>
+              </div>
+              <h3>JWT + Sezar kriptoanalizi</h3>
+              <p>Kripto Engine'dagi <code>JWT X-Ray</code> payload ichida <code>ctf_rot7</code> shifrlangan flag bor. Uni <code>Sezar</code> vositasida (<code>Ochish</code>, kalit 7) oching.</p>
+              <button type="button" class="action-link" id="jump-ctf-jwt">[ JWT X-RAY OCHISH → ]</button>
+            </article>
+
+            <article class="ctf-card" id="ctf-stage-3">
+              <div class="ctf-card-top">
+                <span class="ctf-num">STAGE 03 // DEVTOOLS</span>
+                <span class="ctf-badge" data-badge="3">LOCKED</span>
+              </div>
+              <h3>F12 Console / Manba kodi</h3>
+              <p>Brauzerda <code>F12</code> (DevTools Console) yoki sahifa HTML manbasini oching — u yerda Base64 kodlangan 3-flag yashirilgan!</p>
+              <button type="button" class="action-link" id="jump-ctf-codec">[ CTF CODEC OCHISH → ]</button>
+            </article>
+          </div>
+
+          <form class="ctf-submit-bar" id="ctf-form" autocomplete="off">
+            <label class="sr-only" for="ctf-input">CTF flagini kiriting</label>
+            <span class="t-a">FLAG❯</span>
+            <input id="ctf-input" type="text" placeholder="FLAG{...} kiriting yoki terminalda: unlock FLAG{...}" spellcheck="false" maxlength="80">
+            <button type="submit" class="btn-brutal btn-acid">TEKSHIRISH</button>
+            <button type="button" class="mini-btn" id="ctf-hint-btn">MASLAHAT</button>
+          </form>
+
+          <div class="root-banner" id="root-banner" hidden>
+            <div class="rb-left">
+              <span class="accent-tag">ROOT ACCESS GRANTED // 3/3 FLAGS VERIFIED</span>
+              <h3>TABRIKLAYMIZ, XAKER! 3D VAULT YADROSI TO'LIQ OCHILDI.</h3>
+              <p>Siz barcha 3 ta kiberxavfsizlik bosqichini (Recon, Crypto, DevTools) muvaffaqiyatli yechdingiz.</p>
+            </div>
+            <div class="rb-actions">
+              <a class="btn-brutal btn-acid" href="#bosh">OCHILGAN 3D VAULTNI KO'RISH ↑</a>
+              <button type="button" class="mini-btn" id="copy-ctf-badge">SERTIFIKATNI NUSXALASH</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 03: CRYPTO ENGINE WORKBENCH
          ======================================================= -->
     <section class="arch-section" id="shifr">
       <div class="arch-container">
         <div class="arch-header reveal">
-          <div class="arch-index">01</div>
+          <div class="arch-index">03</div>
           <div class="arch-title-wrap">
             <span class="arch-kicker">INTERACTIVE SECURITY WORKBENCH // CLIENT-SIDE</span>
             <h2>KRIPTO ENGINE</h2>
           </div>
           <p class="arch-desc">
-            5 ta professional kriptografiya va tahlil moduli: real <code>SubtleCrypto</code> hash + 256-bit Avalanche matritsasi, JWT dekoderi, Sezar kriptoanalizi, CSPRNG parol tahlili va CTF kodlash.
+            5 ta real kriptografiya moduli: <code>SubtleCrypto</code> SHA-256/512 + 256-bit Avalanche matritsasi, Sezar kriptoanalizi, JWT X-Ray, CSPRNG parol entropiyasi va CTF Codec.
           </p>
         </div>
 
         <div class="workbench reveal">
-          <!-- Sliding Indicator Tab Bar -->
           <div class="wb-tabs-wrap">
             <div class="wb-tabs" id="wb-tabs" role="tablist" aria-label="Kripto laboratoriya modullari">
               <div class="wb-tab-slider" id="wb-tab-slider" aria-hidden="true"></div>
-              <button class="wb-tab is-active" id="tab-hash" role="tab" aria-selected="true" aria-controls="panel-hash" type="button">
-                <span>01</span> SHA-256 &amp; Avalanche
-              </button>
-              <button class="wb-tab" id="tab-caesar" role="tab" aria-selected="false" aria-controls="panel-caesar" type="button">
-                <span>02</span> Sezar &amp; Chastota
-              </button>
-              <button class="wb-tab" id="tab-jwt" role="tab" aria-selected="false" aria-controls="panel-jwt" type="button">
-                <span>03</span> JWT X-Ray
-              </button>
-              <button class="wb-tab" id="tab-password" role="tab" aria-selected="false" aria-controls="panel-password" type="button">
-                <span>04</span> Parol Entropiya
-              </button>
-              <button class="wb-tab" id="tab-encoder" role="tab" aria-selected="false" aria-controls="panel-encoder" type="button">
-                <span>05</span> CTF Codec
-              </button>
+              <button class="wb-tab is-active" id="tab-hash" role="tab" aria-selected="true" aria-controls="panel-hash" type="button"><span>01</span> SHA-256 &amp; Avalanche</button>
+              <button class="wb-tab" id="tab-caesar" role="tab" aria-selected="false" aria-controls="panel-caesar" type="button"><span>02</span> Sezar &amp; Chastota</button>
+              <button class="wb-tab" id="tab-jwt" role="tab" aria-selected="false" aria-controls="panel-jwt" type="button"><span>03</span> JWT X-Ray</button>
+              <button class="wb-tab" id="tab-password" role="tab" aria-selected="false" aria-controls="panel-password" type="button"><span>04</span> Parol Entropiya</button>
+              <button class="wb-tab" id="tab-encoder" role="tab" aria-selected="false" aria-controls="panel-encoder" type="button"><span>05</span> CTF Codec</button>
             </div>
           </div>
 
-          <!-- MODULE 1 (DEFAULT FLAGSHIP): WEBCRYPTO SHA-256 + AVALANCHE BIT OSCILLOSCOPE -->
+          <!-- PANEL 1: SHA-256 + AVALANCHE -->
           <div class="wb-panel is-active" id="panel-hash" role="tabpanel" aria-labelledby="tab-hash">
             <div class="wb-split">
               <div class="wb-pane">
@@ -201,18 +346,18 @@
                   <label class="pane-label" for="hash-input">INPUT STREAM (UTF-8)</label>
                   <button type="button" class="action-link" id="hash-avalanche-demo">[ +1 BIT MUTATSIYA SINASH ]</button>
                 </div>
-                <textarea id="hash-input" class="code-field" rows="3" maxlength="1000" spellcheck="false" placeholder="Matn kiriting...">Asadbek Tursunbayev — CyberSec Architecture 2026</textarea>
+                <textarea id="hash-input" class="code-field" rows="3" maxlength="1000" spellcheck="false">Asadbek Tursunbayev — CyberSec 3D Vault 2026</textarea>
 
                 <div class="avalanche-panel">
                   <div class="pane-label-row">
                     <span class="pane-label">256-BIT AVALANCHE MATRIX</span>
                     <span class="avalanche-badge" id="avalanche-stat">256-BIT LIVE</span>
                   </div>
-                  <div class="bit-matrix" id="bit-grid" aria-label="256 bitlik SHA-256 vizualizatsiyasi"></div>
+                  <div class="bit-matrix" id="bit-grid"></div>
                   <div class="matrix-legend">
                     <span><i class="leg-box leg-0"></i> 0-bit</span>
                     <span><i class="leg-box leg-1"></i> 1-bit</span>
-                    <span><i class="leg-box leg-flip"></i> O'zgargan bit (Avalanche)</span>
+                    <span><i class="leg-box leg-flip"></i> O'zgargan bit</span>
                   </div>
                 </div>
               </div>
@@ -220,31 +365,19 @@
               <div class="wb-pane wb-pane-border">
                 <div class="hash-stack">
                   <div class="hash-cell">
-                    <div class="hash-cell-head">
-                      <span class="hash-tag">SHA-256 <em>256-BIT</em></span>
-                      <button type="button" class="mini-btn" data-copy-hash="sha256">COPY</button>
-                    </div>
+                    <div class="hash-cell-head"><span class="hash-tag">SHA-256 <em>256-BIT</em></span><button type="button" class="mini-btn" data-copy-hash="sha256">COPY</button></div>
                     <code class="hash-code" id="out-sha256">—</code>
                   </div>
                   <div class="hash-cell">
-                    <div class="hash-cell-head">
-                      <span class="hash-tag">SHA-512 <em>512-BIT</em></span>
-                      <button type="button" class="mini-btn" data-copy-hash="sha512">COPY</button>
-                    </div>
+                    <div class="hash-cell-head"><span class="hash-tag">SHA-512 <em>512-BIT</em></span><button type="button" class="mini-btn" data-copy-hash="sha512">COPY</button></div>
                     <code class="hash-code" id="out-sha512">—</code>
                   </div>
                   <div class="hash-cell">
-                    <div class="hash-cell-head">
-                      <span class="hash-tag">SHA-384 <em>384-BIT</em></span>
-                      <button type="button" class="mini-btn" data-copy-hash="sha384">COPY</button>
-                    </div>
+                    <div class="hash-cell-head"><span class="hash-tag">SHA-384 <em>384-BIT</em></span><button type="button" class="mini-btn" data-copy-hash="sha384">COPY</button></div>
                     <code class="hash-code" id="out-sha384">—</code>
                   </div>
                   <div class="hash-cell">
-                    <div class="hash-cell-head">
-                      <span class="hash-tag">SHA-1 <em>160-BIT LEGACY</em></span>
-                      <button type="button" class="mini-btn" data-copy-hash="sha1">COPY</button>
-                    </div>
+                    <div class="hash-cell-head"><span class="hash-tag">SHA-1 <em>160-BIT LEGACY</em></span><button type="button" class="mini-btn" data-copy-hash="sha1">COPY</button></div>
                     <code class="hash-code" id="out-sha1">—</code>
                   </div>
                 </div>
@@ -252,7 +385,7 @@
             </div>
           </div>
 
-          <!-- MODULE 2: CAESAR + FREQUENCY SPECTRUM -->
+          <!-- PANEL 2: CAESAR -->
           <div class="wb-panel" id="panel-caesar" role="tabpanel" aria-labelledby="tab-caesar" hidden>
             <div class="wb-split">
               <div class="wb-pane">
@@ -260,14 +393,12 @@
                   <span class="pane-label">OPERATSIYA REJIMI</span>
                   <span class="mono-dim" id="char-counter">30 / 240</span>
                 </div>
-                <div class="seg-grid" role="radiogroup" aria-label="Shifrlash rejimi">
+                <div class="seg-grid" role="radiogroup">
                   <label class="seg-btn"><input type="radio" name="rejim" value="shifrlash" checked><span>SHIFRLASH</span></label>
                   <label class="seg-btn"><input type="radio" name="rejim" value="ochish"><span>OCHISH</span></label>
                 </div>
-
                 <label class="pane-label" for="matn" id="matn-nomi">XABAR</label>
                 <textarea id="matn" class="code-field" rows="3" maxlength="240" spellcheck="false">Salom dunyo — kiberxavfsizlik!</textarea>
-
                 <div class="pane-label-row">
                   <label class="pane-label" for="kalit">SILJISH KALITI</label>
                   <div class="stepper">
@@ -277,7 +408,6 @@
                   </div>
                 </div>
                 <input id="kalit" class="slider" type="range" min="1" max="25" value="3">
-
                 <div class="freq-panel">
                   <div class="pane-label-row">
                     <span class="pane-label">HARF CHASTOTASI SPEKTRI</span>
@@ -298,12 +428,8 @@
                   </div>
                   <output id="natija" class="big-output" for="matn kalit"></output>
                 </div>
-
-                <div class="pane-label-row">
-                  <span class="pane-label">ALIFBO SILJISH MATRITSASI (A–Z)</span>
-                </div>
+                <span class="pane-label">ALIFBO SILJISH MATRITSASI (A–Z)</span>
                 <div class="shift-map" id="shift-map"></div>
-
                 <div class="brute-box">
                   <button type="button" class="brute-btn" id="brute-toggle" aria-expanded="false" aria-controls="brute-list">
                     <span>BRUTE-FORCE // BARCHA 25 KALITNI KO'RISH</span>
@@ -315,7 +441,7 @@
             </div>
           </div>
 
-          <!-- MODULE 3: JWT X-RAY -->
+          <!-- PANEL 3: JWT X-RAY -->
           <div class="wb-panel" id="panel-jwt" role="tabpanel" aria-labelledby="tab-jwt" hidden>
             <div class="wb-split">
               <div class="wb-pane">
@@ -326,20 +452,13 @@
                 <textarea id="jwt-input" class="code-field code-break" rows="7" spellcheck="false"></textarea>
                 <div class="jwt-status" id="jwt-status"></div>
               </div>
-
               <div class="wb-pane wb-pane-border">
                 <div class="jwt-part jwt-h">
-                  <div class="pane-label-row">
-                    <span class="pane-label">HEADER // ALGORITHM</span>
-                    <button type="button" class="mini-btn" id="copy-jwt-h">COPY</button>
-                  </div>
+                  <div class="pane-label-row"><span class="pane-label">HEADER // ALGORITHM</span><button type="button" class="mini-btn" id="copy-jwt-h">COPY</button></div>
                   <pre id="jwt-header-out"></pre>
                 </div>
                 <div class="jwt-part jwt-p">
-                  <div class="pane-label-row">
-                    <span class="pane-label">PAYLOAD // CLAIMS</span>
-                    <button type="button" class="mini-btn" id="copy-jwt-p">COPY</button>
-                  </div>
+                  <div class="pane-label-row"><span class="pane-label">PAYLOAD // CLAIMS (CTF STAGE 2)</span><button type="button" class="mini-btn" id="copy-jwt-p">COPY</button></div>
                   <pre id="jwt-payload-out"></pre>
                 </div>
                 <div class="jwt-part jwt-s">
@@ -350,7 +469,7 @@
             </div>
           </div>
 
-          <!-- MODULE 4: PASSWORD ENTROPY -->
+          <!-- PANEL 4: PASSWORD ENTROPY -->
           <div class="wb-panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password" hidden>
             <div class="wb-split">
               <div class="wb-pane">
@@ -363,36 +482,22 @@
                   <button type="button" class="mini-btn" id="pw-toggle">HIDE</button>
                   <button type="button" class="mini-btn" id="pw-copy">COPY</button>
                 </div>
-
                 <div class="pane-label-row">
                   <label class="pane-label" for="pw-gen-len">UZUNLIK</label>
                   <span class="accent-tag"><b id="pw-gen-len-val">20</b> CHARS</span>
                 </div>
                 <input id="pw-gen-len" class="slider" type="range" min="10" max="32" value="20">
-
                 <div class="pane-label-row">
                   <span class="pane-label">XAVFSIZLIK DARAJASI</span>
                   <span class="accent-tag" id="pw-verdict">—</span>
                 </div>
-                <div class="strength-meter" id="pw-bars">
-                  <span></span><span></span><span></span><span></span>
-                </div>
+                <div class="strength-meter" id="pw-bars"><span></span><span></span><span></span><span></span></div>
               </div>
-
               <div class="wb-pane wb-pane-border">
                 <div class="pw-metrics">
-                  <div class="pw-m">
-                    <span>ENTROPIYA</span>
-                    <strong id="pw-entropy">0 bit</strong>
-                  </div>
-                  <div class="pw-m">
-                    <span>UZUNLIK</span>
-                    <strong id="pw-length">0</strong>
-                  </div>
-                  <div class="pw-m">
-                    <span>GPU BUZISH VAQTI</span>
-                    <strong id="pw-crack">—</strong>
-                  </div>
+                  <div class="pw-m"><span>ENTROPIYA</span><strong id="pw-entropy">0 bit</strong></div>
+                  <div class="pw-m"><span>UZUNLIK</span><strong id="pw-length">0</strong></div>
+                  <div class="pw-m"><span>GPU BUZISH VAQTI</span><strong id="pw-crack">—</strong></div>
                 </div>
                 <ul class="pw-rules" id="pw-checklist">
                   <li data-rule="len">Kamida 12 ta belgi</li>
@@ -406,12 +511,12 @@
             </div>
           </div>
 
-          <!-- MODULE 5: CTF CODEC -->
+          <!-- PANEL 5: CTF CODEC -->
           <div class="wb-panel" id="panel-encoder" role="tabpanel" aria-labelledby="tab-encoder" hidden>
             <div class="wb-split">
               <div class="wb-pane">
                 <span class="pane-label">FORMAT</span>
-                <div class="codec-pills" role="radiogroup" aria-label="Kodlash formati">
+                <div class="codec-pills" role="radiogroup">
                   <label class="codec-pill"><input type="radio" name="enc-format" value="base64" checked><span>BASE64</span></label>
                   <label class="codec-pill"><input type="radio" name="enc-format" value="hex"><span>HEX</span></label>
                   <label class="codec-pill"><input type="radio" name="enc-format" value="binary"><span>BINARY</span></label>
@@ -420,16 +525,13 @@
                   <label class="codec-pill"><input type="radio" name="enc-format" value="rot13"><span>ROT13</span></label>
                   <label class="codec-pill"><input type="radio" name="enc-format" value="reverse"><span>REVERSE</span></label>
                 </div>
-
-                <div class="seg-grid" role="radiogroup" aria-label="Kodlash rejimi">
+                <div class="seg-grid" role="radiogroup">
                   <label class="seg-btn"><input type="radio" name="enc-mode" value="encode" checked><span>KODLASH</span></label>
                   <label class="seg-btn"><input type="radio" name="enc-mode" value="decode"><span>DEKODLASH</span></label>
                 </div>
-
                 <label class="pane-label" for="enc-input">KIRISH MATNI</label>
                 <textarea id="enc-input" class="code-field" rows="3" maxlength="500" spellcheck="false">FLAG{asadbek_cybersec_2026}</textarea>
               </div>
-
               <div class="wb-pane wb-pane-border">
                 <div class="out-stage out-stage-full">
                   <div class="pane-label-row">
@@ -449,29 +551,25 @@
     </section>
 
     <!-- =======================================================
-         SECTION 02: INTERACTIVE ZSH SHELL + LIVE TELEMETRY RADAR
+         SECTION 04: ZSH SHELL + LIVE TELEMETRY
          ======================================================= -->
     <section class="arch-section" id="terminal-hub">
       <div class="arch-container">
         <div class="arch-header reveal">
-          <div class="arch-index">02</div>
+          <div class="arch-index">04</div>
           <div class="arch-title-wrap">
-            <span class="arch-kicker">VIRTUAL FILESYSTEM &amp; LIVE ENGINE METRICS</span>
+            <span class="arch-kicker">VIRTUAL FILESYSTEM, CTF UNLOCK &amp; FPS OSCILLOSCOPE</span>
             <h2>SHELL &amp; TELEMETRIYA</h2>
           </div>
           <p class="arch-desc">
-            <code>Tab</code> avto-to'ldirish, <code>↑/↓</code> buyruq tarixi va yashirin fayllarga ega interaktiv terminal hamda jonli 60fps grafik telemetriya.
+            Terminaldan to'g'ridan-to'g'ri 3D Vaultni boshqaring (<code>attack</code>, <code>explode</code>), CTF flaglarni topshiring (<code>unlock FLAG{...}</code>) yoki <code>cat .secret</code> orqali 1-flagni toping.
           </p>
         </div>
 
         <div class="shell-radar-grid reveal">
-          <!-- ZSH TERMINAL -->
           <div class="shell-box tilt-card" role="region" aria-label="Interaktiv ZSH terminal">
             <div class="shell-top">
-              <div class="shell-title">
-                <span class="live-dot"></span>
-                <span>ZSH 5.9 // asadbek@nexus-sec:~/lab</span>
-              </div>
+              <div class="shell-title"><span class="live-dot"></span><span>ZSH 5.9 // asadbek@nexus-sec:~/lab</span></div>
               <span class="mono-dim">TAB · HISTORY · VFS</span>
             </div>
 
@@ -479,21 +577,20 @@
               <div class="t-line"><span class="t-p">asadbek@sec</span> <span class="t-d">~/lab</span> <span class="t-a">❯</span> neofetch --brief</div>
               <div class="t-block">
                 <div><b>USER</b>     Asadbek Tursunbayev (@asadbek678)</div>
-                <div><b>FOCUS</b>    Linux · TCP/IP · Python · WebSec · CTF</div>
-                <div><b>ENGINE</b>   Custom 3D Projection + WebCrypto API</div>
-                <div><b>STATUS</b>   100% Client-Side · 0 External Libraries</div>
+                <div><b>3D GPU</b>   Three.js WebGL + GLSL Fresnel/Ripple</div>
+                <div><b>AUDIO</b>    Web Audio Procedural Synthesizer</div>
+                <div><b>CTF</b>      3-Stage Mission Ready (ls -la to begin)</div>
               </div>
-              <div class="t-line"><span class="t-p">asadbek@sec</span> <span class="t-d">~/lab</span> <span class="t-a">❯</span> ls -la</div>
-              <div class="t-out"><span class="t-d">roadmap/</span>   about.md   skills.json   <span class="t-a">.secret</span></div>
-              <div class="t-dim">// "cat .secret", "hash salom", "theme laser" yoki "help" ni sinab ko'ring.</div>
+              <div class="t-dim">// Buyruqlar: ls -la | cat .secret | attack | explode | sfx on | unlock FLAG{...} | help</div>
             </div>
 
             <div class="shell-chips">
-              <button type="button" class="chip-btn" data-cmd="neofetch">neofetch</button>
               <button type="button" class="chip-btn" data-cmd="ls -la">ls -la</button>
               <button type="button" class="chip-btn" data-cmd="cat .secret">cat .secret</button>
-              <button type="button" class="chip-btn" data-cmd="cat skills.json">skills.json</button>
-              <button type="button" class="chip-btn" data-cmd="hash salom">hash salom</button>
+              <button type="button" class="chip-btn" data-cmd="attack">attack</button>
+              <button type="button" class="chip-btn" data-cmd="explode">explode</button>
+              <button type="button" class="chip-btn" data-cmd="sfx on">sfx on</button>
+              <button type="button" class="chip-btn" data-cmd="neofetch">neofetch</button>
               <button type="button" class="chip-btn" data-cmd="help">help</button>
               <button type="button" class="chip-btn" data-cmd="clear">clear</button>
             </div>
@@ -501,45 +598,28 @@
             <form class="shell-input-row" id="terminal-form" autocomplete="off">
               <label class="sr-only" for="terminal-input">Terminal buyrug'i</label>
               <span class="t-a" aria-hidden="true">❯</span>
-              <input id="terminal-input" type="text" placeholder="buyruq yozing (Tab = to'ldirish)..." spellcheck="false" maxlength="72">
+              <input id="terminal-input" type="text" placeholder="buyruq yozing (Tab = avto-to'ldirish)..." spellcheck="false" maxlength="90">
             </form>
           </div>
 
-          <!-- LIVE RADAR & TELEMETRY -->
           <div class="radar-column">
             <div class="spark-card tilt-card">
               <div class="pane-label-row">
-                <span class="pane-label">RENDER ENGINE // LIVE FPS OSCILLOSCOPE</span>
+                <span class="pane-label">WEBGL ENGINE // LIVE FPS OSCILLOSCOPE</span>
                 <strong class="accent-tag" id="spark-fps">60 FPS</strong>
               </div>
               <canvas id="fps-canvas" height="86" aria-label="Jonli FPS grafigi"></canvas>
               <div class="spark-foot">
-                <span>3D VERTICES: <b id="stat-verts">162</b></span>
-                <span>PROJECTION: <b>PERSPECTIVE</b></span>
+                <span>SHADERS: <b>GLSL FRAG/VERT</b></span>
+                <span>AUDIO: <b id="stat-audio">STANDBY</b></span>
               </div>
             </div>
 
             <div class="tele-matrix">
-              <div class="tm-cell">
-                <span>PROTOKOL</span>
-                <strong id="tele-proto">—</strong>
-                <small id="tele-secure">—</small>
-              </div>
-              <div class="tm-cell">
-                <span>WEB CRYPTO</span>
-                <strong id="tele-crypto">—</strong>
-                <small>SHA-256 / CSPRNG</small>
-              </div>
-              <div class="tm-cell">
-                <span>APPARAT</span>
-                <strong id="tele-hw">—</strong>
-                <small id="tele-screen">—</small>
-              </div>
-              <div class="tm-cell">
-                <span>MINTAQA</span>
-                <strong id="tele-tz">—</strong>
-                <small id="tele-lang">—</small>
-              </div>
+              <div class="tm-cell"><span>PROTOKOL</span><strong id="tele-proto">—</strong><small id="tele-secure">—</small></div>
+              <div class="tm-cell"><span>WEB CRYPTO</span><strong id="tele-crypto">—</strong><small>SHA-256 / CSPRNG</small></div>
+              <div class="tm-cell"><span>APPARAT</span><strong id="tele-hw">—</strong><small id="tele-screen">—</small></div>
+              <div class="tm-cell"><span>MINTAQA</span><strong id="tele-tz">—</strong><small id="tele-lang">—</small></div>
             </div>
           </div>
         </div>
@@ -547,21 +627,18 @@
     </section>
 
     <!-- =======================================================
-         SECTION 03: ARCHITECTURAL ROADMAP MATRIX
+         SECTION 05: O'RGANISH REJAM
          ======================================================= -->
     <section class="arch-section" id="reja">
       <div class="arch-container">
         <div class="arch-header reveal">
-          <div class="arch-index">03</div>
+          <div class="arch-index">05</div>
           <div class="arch-title-wrap">
             <span class="arch-kicker">INTERACTIVE SKILL TREE // SAVED LOCALLY</span>
             <h2>O'RGANISH REJAM</h2>
           </div>
           <div class="big-progress-hud">
-            <div class="bph-top">
-              <span>PROGRESS</span>
-              <strong id="road-pct">20%</strong>
-            </div>
+            <div class="bph-top"><span>PROGRESS</span><strong id="road-pct">20%</strong></div>
             <div class="bph-track"><div class="bph-fill" id="road-fill" style="width: 20%"></div></div>
             <small id="road-count">3 / 15 BOSQICH BAJARILDI</small>
           </div>
@@ -571,10 +648,7 @@
           <li class="rm-row">
             <div class="rm-id">01</div>
             <div class="rm-main">
-              <div class="rm-head">
-                <h3>Linux va terminal</h3>
-                <span class="rm-pill rm-pill-live">JARAYONDA</span>
-              </div>
+              <div class="rm-head"><h3>Linux va terminal</h3><span class="rm-pill rm-pill-live">JARAYONDA</span></div>
               <p>Fayl tizimi, ruxsatlar modeli, Bash skripting, jarayonlar va SSH boshqaruvi.</p>
             </div>
             <div class="rm-checks">
@@ -587,10 +661,7 @@
           <li class="rm-row">
             <div class="rm-id">02</div>
             <div class="rm-main">
-              <div class="rm-head">
-                <h3>Tarmoqlar (Networking)</h3>
-                <span class="rm-pill">KEYINGI</span>
-              </div>
+              <div class="rm-head"><h3>Tarmoqlar (Networking)</h3><span class="rm-pill">KEYINGI</span></div>
               <p>TCP/IP, OSI 7 qatlami, DNS, HTTP/TLS protokollari, Wireshark va Nmap tahlili.</p>
             </div>
             <div class="rm-checks">
@@ -603,10 +674,7 @@
           <li class="rm-row">
             <div class="rm-id">03</div>
             <div class="rm-main">
-              <div class="rm-head">
-                <h3>Python xavfsizlik skriptlari</h3>
-                <span class="rm-pill">REJADA</span>
-              </div>
+              <div class="rm-head"><h3>Python xavfsizlik skriptlari</h3><span class="rm-pill">REJADA</span></div>
               <p>Avtomatlashtirish, tarmoq socket dasturlash, parserlar va kriptografik vositalar.</p>
             </div>
             <div class="rm-checks">
@@ -619,10 +687,7 @@
           <li class="rm-row">
             <div class="rm-id">04</div>
             <div class="rm-main">
-              <div class="rm-head">
-                <h3>Veb xavfsizlik</h3>
-                <span class="rm-pill">REJADA</span>
-              </div>
+              <div class="rm-head"><h3>Veb xavfsizlik</h3><span class="rm-pill">REJADA</span></div>
               <p>OWASP Top 10, XSS, CSRF, SQL Injection, JWT/Auth mexanizmlari va Burp Suite.</p>
             </div>
             <div class="rm-checks">
@@ -635,10 +700,7 @@
           <li class="rm-row">
             <div class="rm-id">05</div>
             <div class="rm-main">
-              <div class="rm-head">
-                <h3>CTF musobaqalari</h3>
-                <span class="rm-pill">MAQSAD</span>
-              </div>
+              <div class="rm-head"><h3>CTF musobaqalari</h3><span class="rm-pill">MAQSAD</span></div>
               <p>PicoCTF, TryHackMe va Hack The Box maydonlarida real amaliy masalalarni yechish.</p>
             </div>
             <div class="rm-checks">
@@ -650,42 +712,8 @@
         </ol>
       </div>
     </section>
-
-    <!-- =======================================================
-         SECTION 04: MANIFESTO
-         ======================================================= -->
-    <section class="arch-section" id="tamoyillar">
-      <div class="arch-container">
-        <div class="arch-header reveal">
-          <div class="arch-index">04</div>
-          <div class="arch-title-wrap">
-            <span class="arch-kicker">ENGINEERING ETHOS</span>
-            <h2>MANIFEST</h2>
-          </div>
-        </div>
-
-        <div class="manifest-grid reveal">
-          <article class="mf-col">
-            <span class="mf-num">I.</span>
-            <h3>ETIK HIMOYA</h3>
-            <p>Har bir o'rganilgan vosita va bilim faqat ruxsat etilgan laboratoriyalar, himoya va tizim barqarorligini oshirish uchun ishlatiladi.</p>
-          </article>
-          <article class="mf-col">
-            <span class="mf-num">II.</span>
-            <h3>ILDIZIGACHA TUSHUNISH</h3>
-            <p>Tayyor qora qutiga ishonish emas — har bir protokol, bit va shifrlash qadamini o'z qo'li bilan kodda sinab ko'rish.</p>
-          </article>
-          <article class="mf-col">
-            <span class="mf-num">III.</span>
-            <h3>MUHANDISLIK ANIQLIGI</h3>
-            <p>Ortiqcha kutubxonalarsiz, tezkor, toza va mustahkam yechimlar yaratish — sifat har doim birinchi o'rinda.</p>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- MONUMENTAL EDITORIAL FOOTER -->
   <footer class="mega-footer" id="aloqa">
     <div class="arch-container">
       <a class="mega-link" href="https://github.com/asadbek678" target="_blank" rel="noopener noreferrer">
@@ -700,7 +728,7 @@
           <a class="mini-btn" href="https://github.com/asadbek678/nexus-ai" target="_blank" rel="noopener noreferrer">REPO KODI</a>
           <a class="mini-btn" href="#bosh">TOP ↑</a>
         </div>
-        <span class="mono-accent">ZERO-DEPS · 3D CANVAS · WEBCRYPTO</span>
+        <span class="mono-accent">THREE.JS GLSL · WEBCRYPTO · WEBAUDIO · CTF</span>
       </div>
     </div>
   </footer>
@@ -710,7 +738,7 @@
     <div class="cmdk-box">
       <div class="cmdk-head">
         <span class="t-a">❯</span>
-        <input id="cmdk-input" type="text" placeholder="Buyruq, modul yoki rang sxemasini qidiring..." autocomplete="off" spellcheck="false">
+        <input id="cmdk-input" type="text" placeholder="3D Vault, Threat Globe, CTF, Kripto yoki palitra qidiring..." autocomplete="off" spellcheck="false">
         <kbd>ESC</kbd>
       </div>
       <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
@@ -724,6 +752,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
